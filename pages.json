@@ -1,0 +1,178 @@
+{
+	"pages": [{
+			"path": "pages/schedule/schedule",
+			"style": {
+				"navigationBarTitleText": "我的课表"
+			}
+		},
+		{
+			"path": "pages/couple/couple",
+			"style": {
+				"navigationBarTitleText": "情侣空间"
+			}
+		},
+		{
+			"path": "pages/ai/ai",
+			"style": {
+				"navigationBarTitleText": "恋爱军师"
+			}
+		},
+		{
+			"path": "pages/message/message",
+			"style": {
+				"navigationBarTitleText": "消息"
+			}
+		},
+		{
+			"path": "pages/me/me",
+			"style": {
+				"navigationBarTitleText": "我的"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录"
+			}
+		},
+		{
+			"path": "pages/register/register",
+			"style": {
+				"navigationBarTitleText": "注册"
+			}
+		},
+		{
+			"path": "pages/course/edit",
+			"style": {
+				"navigationBarTitleText": "编辑课程"
+			}
+		},
+		{
+			"path": "pages/course/detail",
+			"style": {
+				"navigationBarTitleText": "课程详情"
+			}
+		},
+		{
+			"path": "pages/course/import",
+			"style": {
+				"navigationBarTitleText": "导入课表"
+			}
+		},
+		{
+			"path": "pages/couple/partner",
+			"style": {
+				"navigationBarTitleText": "TA的课表"
+			}
+		},
+		{
+			"path": "pages/couple/freetime",
+			"style": {
+				"navigationBarTitleText": "共同空闲"
+			}
+		},
+		{
+			"path": "pages/note/list",
+			"style": {
+				"navigationBarTitleText": "课程小纸条"
+			}
+		},
+		{
+			"path": "pages/date/list",
+			"style": {
+				"navigationBarTitleText": "约会计划"
+			}
+		},
+		{
+			"path": "pages/date/edit",
+			"style": {
+				"navigationBarTitleText": "发起约会"
+			}
+		},
+		{
+			"path": "pages/greeting/greeting",
+			"style": {
+				"navigationBarTitleText": "每日问候"
+			}
+		},
+		{
+			"path": "pages/anniversary/list",
+			"style": {
+				"navigationBarTitleText": "纪念日"
+			}
+		},
+		{
+			"path": "pages/anniversary/edit",
+			"style": {
+				"navigationBarTitleText": "纪念日"
+			}
+		},
+		{
+			"path": "pages/diary/list",
+			"style": {
+				"navigationBarTitleText": "恋爱日记"
+			}
+		},
+		{
+			"path": "pages/diary/edit",
+			"style": {
+				"navigationBarTitleText": "写日记"
+			}
+		},
+		{
+			"path": "pages/wish/list",
+			"style": {
+				"navigationBarTitleText": "心愿清单"
+			}
+		},
+		{
+			"path": "pages/semester/semester",
+			"style": {
+				"navigationBarTitleText": "学期作息"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "情侣课程表",
+		"navigationBarBackgroundColor": "#FF7B89",
+		"backgroundColor": "#FFF5F5"
+	},
+	"tabBar": {
+		"color": "#BBBBBB",
+		"selectedColor": "#FF7B89",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "white",
+		"list": [{
+				"pagePath": "pages/schedule/schedule",
+				"text": "课表",
+				"iconPath": "static/images/course.jpg",
+				"selectedIconPath": "static/images/course_selected.jpg"
+			},
+			{
+				"pagePath": "pages/couple/couple",
+				"text": "情侣",
+				"iconPath": "static/images/love.jpg",
+				"selectedIconPath": "static/images/love_selected.jpg"
+			},
+			{
+				"pagePath": "pages/ai/ai",
+				"text": "军师",
+				"iconPath": "static/images/ai.jpg",
+				"selectedIconPath": "static/images/ai_selected.jpg"
+			},
+			{
+				"pagePath": "pages/message/message",
+				"text": "消息",
+				"iconPath": "static/images/message.jpg",
+				"selectedIconPath": "static/images/message_selected.jpg"
+			},
+			{
+				"pagePath": "pages/me/me",
+				"text": "我的",
+				"iconPath": "static/images/mine.jpg",
+				"selectedIconPath": "static/images/mine_selected.jpg"
+			}
+		]
+	}
+}

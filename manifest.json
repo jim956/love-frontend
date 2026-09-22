@@ -1,0 +1,20 @@
+{
+    "name" : "情侣课程表",
+    "appid" : "",
+    "description" : "给情侣们用的共享课程表小程序",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "vueVersion" : "3",
+    "mp-weixin" : {
+        "appid" : "wx477b45312e8bdb93",
+		"lazyCodeLoading": "requiredComponents",
+        "setting" : {
+            "urlCheck" : false,
+            "es6" : true,
+            "postcss" : true,
+            "minified" : true
+        },
+        "usingComponents" : true
+    }
+}
