@@ -1,7 +1,7 @@
 // 接口请求封装
-//export const BASE_URL = 'https://l8080.jim956.dpdns.org'
+export const BASE_URL = 'https://l8080.jim956.dpdns.org'
 //export const BASE_URL = 'http://mbp.local:8080'
-export const BASE_URL = 'http://l.local:8080'
+//export const BASE_URL = 'http://l.local:8080'
 
 function request(options) {
     return new Promise((resolve, reject) => {

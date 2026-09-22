@@ -1,13 +1,17 @@
 <template>
     <view class="page">
         <view class="head">
-            <image v-if="user.avatar" :src="full(user.avatar)" class="avatar" mode="aspectFill"
-                   @click="chooseAvatar"></image>
-            <view v-else class="avatar default-avatar" @click="chooseAvatar">
-                <text>{{ (user.nickname || 'U')[0] }}</text>
-            </view>
+            <button class="avatar-btn" hover-class="none" open-type="chooseAvatar"
+                    @chooseavatar="onChooseAvatar" @click="onAvatarTap">
+                <image v-if="user.avatar" :src="full(user.avatar)" class="avatar" mode="aspectFill"></image>
+                <view v-else class="avatar default-avatar">
+                    <text>{{ (user.nickname || 'U')[0] }}</text>
+                </view>
+            </button>
             <view class="name-area">
-                <input class="nickname" :value="user.nickname" @blur="saveNickname" />
+                <input class="nickname" type="nickname" :value="user.nickname"
+                       placeholder="点击使用微信昵称" placeholder-style="color: rgba(255,255,255,0.7)"
+                       @blur="saveNickname" />
                 <text class="muted">@{{ user.username }}</text>
             </view>
         </view>
@@ -52,31 +56,48 @@ export default {
                 uni.setStorageSync('userInfo', { ...this.user, nickname })
             }
         },
+        // 微信头像选择按钮：支持时由 @chooseavatar 回调处理，点击事件直接忽略
+        onAvatarTap() {
+            let supported = false
+            // #ifdef MP-WEIXIN
+            supported = typeof wx !== 'undefined' && !!wx.canIUse &&
+                wx.canIUse('button.open-type.chooseAvatar')
+            // #endif
+            // 低版本基础库不支持 chooseAvatar，回退到普通选图
+            if (!supported) this.chooseAvatar()
+        },
+        // open-type="chooseAvatar" 回调：e.detail.avatarUrl 为头像临时文件
+        // 用户可在系统面板中选「使用微信头像」，实现一键获取
+        onChooseAvatar(e) {
+            const tempPath = e.detail.avatarUrl
+            if (tempPath) this.uploadAvatar(tempPath)
+        },
+        // 低版本 / 非微信端兜底：从相册选图
         chooseAvatar() {
             uni.chooseImage({
                 count: 1,
-                success: (res) => {
-                    const tempPath = res.tempFilePaths[0]
-                    // #ifdef MP-WEIXIN
-                    // 微信基础库 2.26.0+ 支持官方裁剪界面（可拖动、缩放）
-                    if (wx.canIUse('cropImage')) {
-                        wx.cropImage({
-                            src: tempPath,
-                            cropScale: '1:1',
-                            success: (r) => this.uploadAvatar(r.tempFilePath),
-                            fail: (err) => {
-                                // 用户主动取消不处理；其他异常兜底直接上传原图
-                                if (!err || !err.errMsg || err.errMsg.indexOf('cancel') === -1) {
-                                    this.uploadAvatar(tempPath)
-                                }
-                            },
-                        })
-                        return
-                    }
-                    // #endif
-                    this.uploadAvatar(tempPath)
-                },
+                success: (res) => this.cropThenUpload(res.tempFilePaths[0]),
             })
+        },
+        // 先调起微信原生 1:1 裁剪，再上传；不支持裁剪时直接上传
+        cropThenUpload(tempPath) {
+            // #ifdef MP-WEIXIN
+            if (wx.canIUse('cropImage')) {
+                wx.cropImage({
+                    src: tempPath,
+                    cropScale: '1:1',
+                    success: (r) => this.uploadAvatar(r.tempFilePath),
+                    fail: (err) => {
+                        // 用户主动取消不处理；其他异常兜底直接上传原图
+                        if (!err || !err.errMsg || err.errMsg.indexOf('cancel') === -1) {
+                            this.uploadAvatar(tempPath)
+                        }
+                    },
+                })
+                return
+            }
+            // #endif
+            this.uploadAvatar(tempPath)
         },
         uploadAvatar(filePath) {
             uni.showLoading({ title: '上传中' })
@@ -124,6 +145,12 @@ export default {
     background: linear-gradient(135deg, #FF8FA0, #FF7B89 55%, #FFB3BB);
     padding: 72rpx 48rpx 64rpx; display: flex; align-items: center;
 }
+.avatar-btn {
+    width: 136rpx; height: 136rpx; padding: 0; margin: 0;
+    background: transparent; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+.avatar-btn::after { border: none; }
 .avatar {
     width: 128rpx; height: 128rpx; border-radius: 50%;
     border: 4rpx solid rgba(255, 255, 255, 0.7);
