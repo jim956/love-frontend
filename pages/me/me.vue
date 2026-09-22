@@ -56,21 +56,45 @@ export default {
             uni.chooseImage({
                 count: 1,
                 success: (res) => {
-                    uni.showLoading({ title: '上传中' })
-                    uni.uploadFile({
-                        url: BASE_URL + '/api/file/upload/profilePhoto',
-                        filePath: res.tempFilePaths[0], name: 'file',
-                        header: { Authorization: 'Bearer ' + uni.getStorageSync('token') },
-                        success: async (r) => {
-                            const body = JSON.parse(r.data)
-                            if (body.code === 200) {
-                                await updateMe({ avatar: body.data.url })
-                                this.load()
-                            }
-                        },
-                        complete: () => uni.hideLoading(),
-                    })
+                    const tempPath = res.tempFilePaths[0]
+                    // #ifdef MP-WEIXIN
+                    // 微信基础库 2.26.0+ 支持官方裁剪界面（可拖动、缩放）
+                    if (wx.canIUse('cropImage')) {
+                        wx.cropImage({
+                            src: tempPath,
+                            cropScale: '1:1',
+                            success: (r) => this.uploadAvatar(r.tempFilePath),
+                            fail: (err) => {
+                                // 用户主动取消不处理；其他异常兜底直接上传原图
+                                if (!err || !err.errMsg || err.errMsg.indexOf('cancel') === -1) {
+                                    this.uploadAvatar(tempPath)
+                                }
+                            },
+                        })
+                        return
+                    }
+                    // #endif
+                    this.uploadAvatar(tempPath)
                 },
+            })
+        },
+        uploadAvatar(filePath) {
+            uni.showLoading({ title: '上传中' })
+            uni.uploadFile({
+                url: BASE_URL + '/api/file/upload/profilePhoto',
+                filePath, name: 'file',
+                header: { Authorization: 'Bearer ' + uni.getStorageSync('token') },
+                success: async (r) => {
+                    const body = JSON.parse(r.data)
+                    if (body.code === 200) {
+                        await updateMe({ avatar: body.data.url })
+                        this.load()
+                    } else {
+                        uni.showToast({ icon: 'none', title: body.msg || '上传失败' })
+                    }
+                },
+                fail: () => uni.showToast({ icon: 'none', title: '上传失败' }),
+                complete: () => uni.hideLoading(),
             })
         },
         go(url) {
