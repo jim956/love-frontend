@@ -4,7 +4,7 @@ import { BASE_URL } from '@/utils/request'
 // ---------- 认证 ----------
 export const login = (data) => post('/api/auth/login', data)
 export const register = (data) => post('/api/auth/register', data)
-export const logout = () => post('/api/auth/logout')
+export const logout = (refreshToken) => post('/api/auth/logout',refreshToken)
 
 // ---------- 用户 ----------
 export const getMe = () => get('/api/user/me')

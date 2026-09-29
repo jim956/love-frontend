@@ -134,14 +134,17 @@
 		display: flex;
 		flex-direction: column;
 		height: 100vh;
+		width: 100%;
+		overflow-x: hidden;
 	}
 
 	.week-bar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 16rpx 40rpx;
+		padding: 18rpx 40rpx;
 		background: #fff;
+		box-shadow: 0 2rpx 12rpx rgba(255, 123, 137, 0.08);
 	}
 
 	.week-arrow {
@@ -149,10 +152,11 @@
 		color: var(--color-primary);
 		width: 80rpx;
 		text-align: center;
+		line-height: 1;
 	}
 
 	.week-arrow:active {
-		opacity: 0.85;
+		opacity: 0.6;
 	}
 
 	.week-info {
@@ -173,11 +177,12 @@
 	.day-header {
 		display: flex;
 		background: #fff;
-		padding: 10rpx 24rpx;
+		padding: 12rpx 24rpx 16rpx;
+		justify-content: center;
 	}
 
 	.time-col {
-		width: 70rpx;
+		width: 110rpx;
 		flex-shrink: 0;
 	}
 
@@ -196,12 +201,13 @@
 		background: var(--color-primary);
 		border-radius: 50%;
 		padding: 6rpx 14rpx;
+		box-shadow: 0 4rpx 10rpx rgba(255, 123, 137, 0.35);
 	}
 
 	.date-text {
 		font-size: 20rpx;
 		color: var(--color-text-light);
-		margin-bottom: 4rpx;
+		margin-bottom: 6rpx;
 	}
 
 	.day-col.today .date-text {
@@ -217,11 +223,13 @@
 	.grid-scroll {
 		flex: 1;
 		padding: 0 24rpx;
+		min-height: 0;
 	}
 
 	.grid {
 		position: relative;
 		width: 700rpx;
+		margin: 0 auto;
 	}
 
 	.grid-row {
@@ -230,13 +238,13 @@
 		width: 630rpx;
 		height: 100rpx;
 		border-bottom: 1rpx solid #F5EBEB;
-		border-left: 1rpx solid #F5EBEB;
+		border-left: 1rpx solid #F8F0F0;
 	}
 
 	.time-cell {
 		position: absolute;
 		left: 0;
-		width: 70rpx;
+		width: 0rpx;
 		height: 100rpx;
 		box-sizing: border-box;
 		padding: 10rpx 4rpx;
@@ -263,23 +271,35 @@
 
 	.course-block {
 		position: absolute;
-		border-radius: var(--radius-sm);
+		border-radius: 12rpx;
 		padding: 8rpx 6rpx;
 		box-sizing: border-box;
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
+		box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.08);
+	}
+
+	.course-block:active {
+		opacity: 0.85;
 	}
 
 	.course-name {
 		color: #fff;
 		font-size: 20rpx;
 		line-height: 1.3;
+		font-weight: 600;
 	}
 
 	.course-place {
 		color: rgba(255, 255, 255, 0.9);
 		font-size: 18rpx;
 		margin-top: 4rpx;
+	}
+
+	.actions {
+		display: flex;
+		padding: 16rpx 24rpx 36rpx;
+		gap: 20rpx;
 	}
 </style>

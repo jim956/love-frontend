@@ -53,6 +53,7 @@ export default {
                 await register(this.form)
                 const data = await login(this.form)
                 uni.setStorageSync('token', data.token)
+                if (data.refreshToken) uni.setStorageSync('refreshToken', data.refreshToken)
                 uni.setStorageSync('userInfo', data.user)
                 uni.showToast({ title: '注册成功', icon: 'success' })
                 setTimeout(() => {

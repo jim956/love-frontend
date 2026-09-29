@@ -34,6 +34,7 @@
 <script>
 import { getMe, updateMe, logout as apiLogout } from '@/api/index'
 import { BASE_URL } from '@/utils/request'
+import { REFRESH_TOKEN_KEY } from '@/utils/request'
 
 export default {
     data() {
@@ -127,7 +128,7 @@ export default {
                 success: async (r) => {
                     if (r.confirm) {
                         try {
-                            await apiLogout()
+                            await apiLogout(uni.getStorageSync(REFRESH_TOKEN_KEY))
                         } finally {
                             uni.clearStorageSync()
                             uni.reLaunch({ url: '/pages/login/login' })

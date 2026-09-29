@@ -154,8 +154,10 @@
 		display: flex;
 		flex-direction: column;
 		height: 100vh;
+		width: 100%;
+		overflow-x: hidden;
 	}
-
+	
 	.week-bar {
 		display: flex;
 		align-items: center;
@@ -164,7 +166,7 @@
 		background: #fff;
 		box-shadow: 0 2rpx 12rpx rgba(255, 123, 137, 0.08);
 	}
-
+	
 	.week-arrow {
 		font-size: 56rpx;
 		color: var(--color-primary);
@@ -172,37 +174,38 @@
 		text-align: center;
 		line-height: 1;
 	}
-
+	
 	.week-arrow:active {
 		opacity: 0.6;
 	}
-
+	
 	.week-info {
 		text-align: center;
 	}
-
+	
 	.week-text {
 		font-size: 32rpx;
 		font-weight: bold;
 		color: var(--color-text);
 	}
-
+	
 	.week-tip {
 		display: block;
 		margin-top: 4rpx;
 	}
-
+	
 	.day-header {
 		display: flex;
 		background: #fff;
 		padding: 12rpx 24rpx 16rpx;
+		justify-content: center;
 	}
-
+	
 	.time-col {
-		width: 70rpx;
+		width: 110rpx;
 		flex-shrink: 0;
 	}
-
+	
 	.day-col {
 		width: 90rpx;
 		text-align: center;
@@ -212,7 +215,7 @@
 		align-items: center;
 		justify-content: center;
 	}
-
+	
 	.day-col.today .day-name {
 		color: #fff;
 		background: var(--color-primary);
@@ -220,33 +223,35 @@
 		padding: 6rpx 14rpx;
 		box-shadow: 0 4rpx 10rpx rgba(255, 123, 137, 0.35);
 	}
-
+	
 	.date-text {
 		font-size: 20rpx;
 		color: var(--color-text-light);
 		margin-bottom: 6rpx;
 	}
-
+	
 	.day-col.today .date-text {
 		color: var(--color-primary);
 		font-weight: bold;
 	}
-
+	
 	.day-name {
 		font-size: 26rpx;
 		color: var(--color-text-secondary);
 	}
-
+	
 	.grid-scroll {
 		flex: 1;
 		padding: 0 24rpx;
+		min-height: 0;
 	}
-
+	
 	.grid {
 		position: relative;
 		width: 700rpx;
+		margin: 0 auto;
 	}
-
+	
 	.grid-row {
 		position: absolute;
 		left: 70rpx;
@@ -255,11 +260,11 @@
 		border-bottom: 1rpx solid #F5EBEB;
 		border-left: 1rpx solid #F8F0F0;
 	}
-
+	
 	.time-cell {
 		position: absolute;
 		left: 0;
-		width: 70rpx;
+		width: 0rpx;
 		height: 100rpx;
 		box-sizing: border-box;
 		padding: 10rpx 4rpx;
@@ -270,20 +275,20 @@
 		border-bottom: 1rpx solid #F5EBEB;
 		border-right: 1rpx solid #F5EBEB;
 	}
-
+	
 	.time-start {
 		font-size: 20rpx;
 		color: var(--color-text-secondary);
 		line-height: 1.2;
 	}
-
+	
 	.time-end {
 		font-size: 18rpx;
 		color: var(--color-text-light);
 		line-height: 1.2;
 		margin-top: 4rpx;
 	}
-
+	
 	.course-block {
 		position: absolute;
 		border-radius: 12rpx;
@@ -294,30 +299,30 @@
 		flex-direction: column;
 		box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.08);
 	}
-
+	
 	.course-block:active {
 		opacity: 0.85;
 	}
-
+	
 	.course-name {
 		color: #fff;
 		font-size: 20rpx;
 		line-height: 1.3;
 		font-weight: 600;
 	}
-
+	
 	.course-place {
 		color: rgba(255, 255, 255, 0.9);
 		font-size: 18rpx;
 		margin-top: 4rpx;
 	}
-
+	
 	.actions {
 		display: flex;
 		padding: 16rpx 24rpx 36rpx;
 		gap: 20rpx;
 	}
-
+	
 	.action-btn {
 		flex: 1;
 		font-size: 26rpx;
@@ -328,15 +333,15 @@
 		border: 2rpx solid var(--color-primary-light);
 		padding: 0;
 	}
-
+	
 	.action-btn::after {
 		border: none;
 	}
-
+	
 	.action-btn:active {
 		opacity: 0.8;
 	}
-
+	
 	.action-btn.add {
 		background: linear-gradient(135deg, #FF7B89, #FFB3BB);
 		color: #fff;

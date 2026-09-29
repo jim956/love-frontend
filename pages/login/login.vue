@@ -44,6 +44,7 @@ export default {
             try {
                 const data = await login(this.form)
                 uni.setStorageSync('token', data.token)
+                uni.setStorageSync('refreshToken', data.refreshToken)
                 uni.setStorageSync('userInfo', data.user)
                 uni.switchTab({ url: '/pages/schedule/schedule' })
             } finally {
